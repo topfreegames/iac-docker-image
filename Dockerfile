@@ -24,7 +24,7 @@ ARG JQ_VERSION=1.8.2
 ARG MAKE_VERSION=4.4.1
 
 # renovate: datasource=repology depName=alpine_3_24/python3 versioning=loose
-ARG PYTHON_VERSION=3.14.10
+ARG PYTHON_VERSION=3.14.11-r0
 
 # renovate: datasource=repology depName=alpine_3_24/py3-pip versioning=loose
 ARG PY3_PIP_VERSION=26.1.2
@@ -60,22 +60,22 @@ ARG CONFTEST_VERSION=0.71.1
 ARG TFENV_VERSION=v3.2.2
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.2
+ARG KUBECTL_VERSION=v1.37.4
 
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt
-ARG TERRAGRUNT=v1.2.2
+ARG TERRAGRUNT=v1.2.4
 
 # renovate: datasource=repology depName=alpine_3_24/postgresql17-client versioning=loose
-ARG PSQL_VERSION=17.11
+ARG PSQL_VERSION=17.12-r0
 
 # renovate: datasource=repology depName=alpine_3_24/mysql-client versioning=loose
-ARG MYSQL_VERSION=11.8.9
+ARG MYSQL_VERSION=11.8.10-r0
 
 # renovate: datasource=github-releases depName=topfreegames/helm-diff
 ARG HELM_DIFF_VERSION=v3.15.6-1
 
 # renovate: datasource=github-releases depName=open-policy-agent/opa
-ARG OPA_VERSION=v1.22.4
+ARG OPA_VERSION=v1.23.2
 
 # Base dependencies
 # eMudhra CA incident: ca-certificates-bundle 20261020-r0 drops emSign ECC Root CA - G3.
