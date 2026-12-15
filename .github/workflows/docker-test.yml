@@ -33,6 +33,7 @@ jobs:
           docker run --rm iac-ci:test "tfenv --version"
           docker run --rm iac-ci:test "command -v terraform"
           docker run --rm iac-ci:test "terragrunt --version"
+          docker run --rm iac-ci:test "tflint --version"
           docker run --rm iac-ci:test "vault version"
           docker run --rm iac-ci:test "opa version"
           docker run --rm iac-ci:test "conftest --version"

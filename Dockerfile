@@ -1,54 +1,54 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 LABEL maintainer="Wildlife Studios"
 
-# renovate: datasource=repology depName=alpine_3_24/ca-certificates versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/ca-certificates versioning=loose
 ARG CA_CERTIFICATES_VERSION=20261020
 
-# renovate: datasource=repology depName=alpine_3_24/bash versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/bash versioning=loose
 ARG BASH_VERSION=5.3.9
 
-# renovate: datasource=repology depName=alpine_3_24/curl versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/curl versioning=loose
 ARG CURL_VERSION=8.23.0
 
-# renovate: datasource=repology depName=alpine_3_24/grep versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/grep versioning=loose
 ARG GREP_VERSION=3.12
 
-# renovate: datasource=repology depName=alpine_3_24/git versioning=loose
-ARG GIT_VERSION=2.54.1-r0
+# renovate: datasource=repology depName=alpine_3_25/git versioning=loose
+ARG GIT_VERSION=2.56.1-r0
 
 # renovate: datasource=github-releases depName=jqlang/jq
 ARG JQ_VERSION=1.8.2
 
-# renovate: datasource=repology depName=alpine_3_24/make versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/make versioning=loose
 ARG MAKE_VERSION=4.4.1
 
-# renovate: datasource=repology depName=alpine_3_24/python3 versioning=loose
-ARG PYTHON_VERSION=3.14.10
+# renovate: datasource=repology depName=alpine_3_25/python3 versioning=loose
+ARG PYTHON_VERSION=3.14.11-r0
 
-# renovate: datasource=repology depName=alpine_3_24/py3-pip versioning=loose
-ARG PY3_PIP_VERSION=26.1.2
+# renovate: datasource=repology depName=alpine_3_25/py3-pip versioning=loose
+ARG PY3_PIP_VERSION=26.2.1
 
-# renovate: datasource=repology depName=alpine_3_24/zip versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/zip versioning=loose
 ARG ZIP_VERSION=3.0
 
-# renovate: datasource=repology depName=alpine_3_24/openssh versioning=loose
-ARG OPENSSH_VERSION=10.3_p1-r2
+# renovate: datasource=repology depName=alpine_3_25/openssh versioning=loose
+ARG OPENSSH_VERSION=10.6_p2-r0
 
-# renovate: datasource=repology depName=alpine_3_24/kustomize versioning=loose
-ARG KUSTOMIZE_VERSION=5.8.1
+# renovate: datasource=repology depName=alpine_3_25/kustomize versioning=loose
+ARG KUSTOMIZE_VERSION=5.8.3
 
-# renovate: datasource=repology depName=alpine_3_24/flux versioning=loose
-ARG FLUX_VERSION=2.8.1
+# renovate: datasource=repology depName=alpine_3_25/flux versioning=loose
+ARG FLUX_VERSION=2.9.0
 
-# renovate: datasource=repology depName=alpine_3_24/aws-cli versioning=loose
-ARG AWS_CLI_VERSION=2.34.63
+# renovate: datasource=repology depName=alpine_3_25/aws-cli versioning=loose
+ARG AWS_CLI_VERSION=2.40.2
 
-# renovate: datasource=repology depName=alpine_3_24/helm versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/helm versioning=loose
 ARG HELM_VERSION=3.19.0
 
-# renovate: datasource=repology depName=alpine_3_24/yq-go versioning=loose
-ARG YQ_VERSION=4.53.3
+# renovate: datasource=repology depName=alpine_3_25/yq-go versioning=loose
+ARG YQ_VERSION=4.54.1
 
 # renovate: datasource=github-releases depName=hashicorp/vault
 ARG VAULT_VERSION=2.2.2
@@ -60,22 +60,25 @@ ARG CONFTEST_VERSION=0.71.1
 ARG TFENV_VERSION=v3.2.2
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.2
+ARG KUBECTL_VERSION=v1.37.4
 
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt
-ARG TERRAGRUNT=v1.2.2
+ARG TERRAGRUNT=v1.2.4
 
-# renovate: datasource=repology depName=alpine_3_24/postgresql17-client versioning=loose
-ARG PSQL_VERSION=17.11
+# renovate: datasource=repology depName=alpine_3_25/postgresql17-client versioning=loose
+ARG PSQL_VERSION=17.12-r1
 
-# renovate: datasource=repology depName=alpine_3_24/mysql-client versioning=loose
-ARG MYSQL_VERSION=11.8.9
+# renovate: datasource=repology depName=alpine_3_25/mysql-client versioning=loose
+ARG MYSQL_VERSION=11.8.10-r0
 
 # renovate: datasource=github-releases depName=topfreegames/helm-diff
 ARG HELM_DIFF_VERSION=v3.15.6-1
 
 # renovate: datasource=github-releases depName=open-policy-agent/opa
-ARG OPA_VERSION=v1.22.4
+ARG OPA_VERSION=v1.23.2
+
+# renovate: datasource=github-releases depName=terraform-linters/tflint
+ARG TFLINT_VERSION=v0.66.0
 
 # Base dependencies
 # eMudhra CA incident: ca-certificates-bundle 20261020-r0 drops emSign ECC Root CA - G3.
@@ -142,6 +145,17 @@ RUN apkArch="$(apk --print-arch)"; \
     esac; \
     curl -L -o /usr/local/bin/terragrunt https://github.com/gruntwork-io/terragrunt/releases/download/${TERRAGRUNT}/terragrunt_linux_${arch} && \
     chmod +x /usr/local/bin/terragrunt
+
+# tflint (terragrunt v1 no longer embeds it; before_hooks that run tflint need the binary)
+RUN apkArch="$(apk --print-arch)"; \
+    case "$apkArch" in \
+      x86_64) arch=amd64 ;; \
+      aarch64)  arch=arm64 ;; \
+    esac; \
+    curl -fsSL -o /tmp/tflint.zip https://github.com/terraform-linters/tflint/releases/download/${TFLINT_VERSION}/tflint_linux_${arch}.zip && \
+    busybox unzip -o -d /usr/local/bin/ /tmp/tflint.zip && \
+    rm /tmp/tflint.zip && \
+    chmod +x /usr/local/bin/tflint
 
 # Kubectl
 RUN apkArch="$(apk --print-arch)"; \
