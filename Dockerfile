@@ -9,7 +9,7 @@ ARG CA_CERTIFICATES_VERSION=20261020
 ARG BASH_VERSION=5.3.9
 
 # renovate: datasource=repology depName=alpine_3_25/curl versioning=loose
-ARG CURL_VERSION=8.23.0
+ARG CURL_VERSION=8.24.0-r0
 
 # renovate: datasource=repology depName=alpine_3_25/grep versioning=loose
 ARG GREP_VERSION=3.12
@@ -60,7 +60,7 @@ ARG CONFTEST_VERSION=0.71.1
 ARG TFENV_VERSION=v3.2.2
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.4
+ARG KUBECTL_VERSION=v1.38.0
 
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt
 ARG TERRAGRUNT=v1.2.4
