@@ -75,7 +75,7 @@ ARG MYSQL_VERSION=11.8.10-r0
 ARG HELM_DIFF_VERSION=v3.15.6-1
 
 # renovate: datasource=github-releases depName=open-policy-agent/opa
-ARG OPA_VERSION=v1.23.2
+ARG OPA_VERSION=v1.23.3
 
 # renovate: datasource=github-releases depName=terraform-linters/tflint
 ARG TFLINT_VERSION=v0.66.0
