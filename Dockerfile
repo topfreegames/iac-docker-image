@@ -51,7 +51,7 @@ ARG HELM_VERSION=3.19.0
 ARG YQ_VERSION=4.54.1
 
 # renovate: datasource=github-releases depName=hashicorp/vault
-ARG VAULT_VERSION=2.2.2
+ARG VAULT_VERSION=2.2.3
 
 # renovate: datasource=github-releases depName=open-policy-agent/conftest
 ARG CONFTEST_VERSION=0.71.1
